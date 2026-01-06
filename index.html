@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Happy 5 Years ❤️</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet" />
+
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffcccc, #ff9999);
+    color: #4d2600; /* dark brown */
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-y: auto; /* vertical scroll */
+  }
+
+ section {
+  min-height: 100vh;  /* changed from height: 100vh */
+  padding: 60px 30px; /* more padding for spacing */
+  box-sizing: border-box;
+  background-image: url('https://c.pxhere.com/photos/23/05/flower_heart_shaped_petals_pink_romantic_romance_valentine-908123.jpg!d');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #4d2600;
+}
+
+p {
+  font-size: 1.6rem;
+  max-width: 700px;
+  margin: 15px auto;  /* center paragraphs */
+  line-height: 1.6;
+}
+
+button {
+  margin-top: 50px; /* more space above button */
+  padding: 16px 50px;
+  background: #d9534f;
+  border: none;
+  border-radius: 50px;
+  color: white;
+  font-size: 1.3rem;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  transition: background 0.3s ease;
+  z-index: 1;
+  align-self: center;
+  min-width: 220px;
+}
+
+button:hover {
+  background: #c9302c;
+}
+
+
+  .footer {
+    text-align: center;
+    padding: 20px 0;
+    font-size: 1rem;
+    color: #7a4e1a;
+    user-select: none;
+  }
+
+  /* Falling brown leaves */
+  .leaf {
+    position: fixed;
+    top: -10%;
+    font-size: 24px;
+    animation: fall linear infinite;
+    pointer-events: none;
+    color: #8B4513; /* SaddleBrown */
+    user-select: none;
+    z-index: 9999;
+  }
+
+  @keyframes fall {
+    from {
+      transform: translateY(-10vh) rotate(0deg);
+      opacity: 1;
+    }
+    to {
+      transform: translateY(110vh) rotate(360deg);
+      opacity: 0.8;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- Background music -->
+<audio id="bgMusic" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg" />
+  Your browser does not support the audio element.
+</audio>
+
+<!-- Page 1 -->
+<section id="page1">
+  <h1>Happy 5 Years, My Love ❤️</h1>
+  <button onclick="goToPage('page2')">Open Your Surprise</button>
+</section>
+
+<!-- Page 2 -->
+<section id="page2">
+  <p>🥂 Cheers for the five years of togetherness and endless love. 💞</p>
+  <button onclick="goToPage('page3')">Let's look at some memories 📸</button>
+</section>
+
+<!-- Complete with previous pages and styles as before -->
+
+<!-- Page 3 -->
+<section id="page3">
+  <h1>Our Beautiful Memories 💖</h1>
+  <p>🌹 Remember our first date, our first kiss, the black-themed dress code, the laughter we shared, and all the moments that brought us closer.</p>
+
+  <p>🌙 The late-night talks, the secrets, the untold stories, the journey from childhood to adulthood.</p>
+
+  <p>🛏️ The first time we shared a bed, our first shopping trip together, the plates we shared, one cup of tea, late-night pizzas.</p>
+
+  <p>🏞️ Our small trip to Khadakwasla Dam, the Pawna trip, and all the wonderful places we’ve visited together.</p>
+
+  <p>⚡ Not just the good, but also the unforgettable challenges:</p>
+
+  <p>💔 The scars on our bodies, the scars on our characters, the arguments from small to large, the temporary breakups.</p>
+
+  <p>💎 Every memory with you is a treasure I keep close to my heart.</p>
+
+  <button onclick="goToPage('page4')">Next</button>
+</section>
+
+<!-- Page 4 -->
+<section id="page4">
+  <h1>Thank You ❤️</h1>
+  <p>🙏 Thank you for being my partner, my confidant, and my greatest blessing.</p>
+  <p>🤗 Thank you for always supporting me in every situation, even when I am wrong.</p>
+  <p>🌟 Thank you for these beautiful memories—they will forever have a special place in my heart.</p>
+  <p>🎉 At last,</p>
+  <h1>Happy 5th anniversary, Pillya! ❤️</h1> 
+  <button onclick="goToPage('page5')">Next</button>
+</section>
+
+<!-- Page 5 -->
+<section id="page5" style="background: linear-gradient(135deg, #ffb3b3, #ff6666); color: #4d2600; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; position: relative; text-align: center;">
+  <div style="position: absolute; inset: 0; background: rgba(255, 153, 153, 0.5); z-index: 0;"></div>
+  <h1 style="font-family: 'Great Vibes', cursive; font-size: 5rem; font-weight: bold; position: relative; z-index: 1; margin: 0;">I love you ❤️</h1>
+</section>
+
+<script>
+  function goToPage(pageId) {
+    // Scroll smoothly to the section
+    document.getElementById(pageId).scrollIntoView({behavior: "smooth"});
+
+    // Start music and leaves only on first button click (page1 -> page2)
+    if(pageId === 'page2') {
+      startMusicAndLeaves();
+    }
+  }
+
+  function playSegment(audio, start, end) {
+    audio.currentTime = start;
+    audio.play();
+
+    function checkTime() {
+      if (audio.currentTime >= end) {
+        audio.pause();
+        audio.removeEventListener('timeupdate', checkTime);
+      }
+    }
+
+    audio.addEventListener('timeupdate', checkTime);
+  }
+
+  function startMusicAndLeaves() {
+    const music = document.getElementById('bgMusic');
+    music.currentTime = 0;
+    music.play().catch(err => console.log('Audio play error:', err));
+
+    setTimeout(() => {
+      playSegment(music, 60, 90);
+    }, 60000);
+
+    startLeaves();
+  }
+
+  function startLeaves() {
+    const leafEmoji = '🍂'; // brown leaf only
+    for (let i = 0; i < 40; i++) {
+      const leaf = document.createElement('div');
+      leaf.className = 'leaf';
+      leaf.innerHTML = leafEmoji;
+      leaf.style.left = Math.random() * 100 + 'vw';
+      leaf.style.fontSize = 20 + Math.random() * 20 + 'px';
+      leaf.style.animationDuration = 5 + Math.random() * 5 + 's';
+      document.body.appendChild(leaf);
+    }
+  }
+</script>
+
+</body>
+</html>
